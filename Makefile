@@ -1,9 +1,9 @@
-CFLAGS = -Wall -Wextra
-
 NAME = main
 BIN = bin
 OBJ = obj
 SRC = src
+
+CFLAGS = -Wall -Wextra -I$(SRC)
 
 EXEC = $(BIN)/$(NAME)
 
@@ -28,7 +28,7 @@ $(OBJ)/%.o: $(SRC)/%.c
 run: $(EXEC)
 	$<
 
-watch:
+hot:
 	@find $(SRC) -type f | entr -c make run
 
 clean:
