@@ -72,7 +72,7 @@ void plt_hist(float *data, size_t len, size_t rows, size_t cols) {
   }
 }
 
-void plt_hist_mat(Mat m, size_t rows, size_t cols) {
+void plt_mat_hist(Mat m, size_t rows, size_t cols) {
   plt_hist(m.data, m.rows * m.cols, rows, cols);
 }
 
@@ -103,11 +103,6 @@ void hsl_to_rgb(int *r, int *g, int *b, float h, float s, float l) {
 void calc_gradient(int *r, int *g, int *b, float val) {
   float h, s, l;
 
-  // h = 320.0f + val * 120.0f;
-  // s = 0.4 + 0.6 * val * val;
-  // l = 0.50f + 0.48 * val;
-
-  // Tuned better
   h = 330.0f + 90.0f * val;
   s = fminf(1.0f, 0.5f + 0.3f * val + 0.8f * val * val);
   l = 0.5 + 0.45 * val - 0.02f * val * val;

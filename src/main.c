@@ -41,7 +41,7 @@ int main(void) {
     }
   }
 
-  // plt_hist_mat(m, 8, 72);
+  plt_mat_hist(a, 8, 72);
   plt_mat_heat(a);
   puts("");
   plt_mat_heat(b);
