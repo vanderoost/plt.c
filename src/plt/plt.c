@@ -2,6 +2,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 void plt_hist(float *data, size_t len, size_t rows, size_t cols) {
   // Get the x range
@@ -21,7 +22,8 @@ void plt_hist(float *data, size_t len, size_t rows, size_t cols) {
   float x_scale = x_range > 0.0f ? cols / x_range : 0.0f;
 
   // Keep track of bucket counts
-  size_t buckets[cols] = {};
+  size_t buckets[cols];
+  memset(buckets, 0, sizeof buckets);
   for (size_t i = 0; i < len; ++i) {
     size_t bucket_ix = (data[i] - x_min) * x_scale;
     bucket_ix = bucket_ix > cols - 1 ? cols - 1 : bucket_ix;
@@ -64,7 +66,7 @@ void plt_hist(float *data, size_t len, size_t rows, size_t cols) {
     for (size_t j = 0; j < cols; ++j) {
       int block_ix = buckets[j] - height;
       block_ix = block_ix < 0 ? 0 : block_ix;
-      block_ix = block_ix > (int)block_count ? block_count : block_ix;
+      block_ix = block_ix > (int)block_count ? (int)block_count : block_ix;
 
       printf("%s", blocks[block_ix]);
     }
@@ -157,6 +159,6 @@ void plt_mat_heat(Mat m) {
 
       printf("\u2580");
     }
-    printf("\n" RES);
+    printf(RES "\n");
   }
 }
